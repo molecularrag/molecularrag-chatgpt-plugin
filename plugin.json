@@ -1,0 +1,119 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "molecularrag",
+  "version": "1.5.14",
+  "description": "Read, search, and cite your personal PDF and EPUB books with interactive figures, concept graphs, study artifacts, open-access textbooks, exams, and review cards.",
+  "author": {
+    "name": "MolecularRAG",
+    "email": "support@molecularrag.com",
+    "url": "https://molecularrag.com"
+  },
+  "homepage": "https://molecularrag.com",
+  "license": "MIT",
+  "keywords": [
+    "books",
+    "pdf",
+    "epub",
+    "citations",
+    "figures",
+    "study",
+    "exams",
+    "knowledge-graph"
+  ],
+  "extensions": {
+    "com.openai": {
+      "interface": {
+        "displayName": "MolecularRAG",
+        "shortDescription": "Study PDF and EPUB books",
+        "longDescription": "MolecularRAG lets ChatGPT work directly from the PDF and EPUB books on your MolecularRAG shelf and from curated open-access textbooks, citing printed page numbers (or chapter and section anchors for EPUBs) so you can verify every claim against the source.\n\nWhat you can do\n- Query any book on your shelf and get grounded explanations with printed page citations and figure references.\n- Inspect real book figures in an interactive viewer with zoom and the book's original caption.\n- Open the chapter concept graph to explore key entities, relationships, and prerequisites.\n- Render interactive study artifacts grounded in your chapters: calculators, simulations, quizzes, flashcards, and compact study sheets.\n- Browse curated open-access textbooks and practice exams or spaced-repetition review cards saved on your account.\n\nWho it is for\nUniversity students, researchers, and self-learners who study technical books and need answers anchored to real pages and figures.\n\nLimitations\n- Requires a MolecularRAG account. New PDF and EPUB files are uploaded directly on molecularrag.com in your browser; files attached in chat are not uploaded through this connector.\n- Reads only the books on your connected account plus curated open-access catalog titles; it does not browse the open web.\n- When a book does not cover a topic, the connector reports that no evidence was found rather than inventing citations.\n- Scanned or handwritten layouts may contain OCR noise; printed page citations are always provided for verification.\n- General-audience STEM study assistant; independent MolecularRAG account registration requires age 18 or older (younger learners may study under a parent or legal guardian's account per our Terms).",
+        "developerName": "MolecularRAG",
+        "category": "Education & Research",
+        "capabilities": [
+          "Query your PDF and EPUB books with printed page citations",
+          "Inspect real book figures in an interactive viewer",
+          "Explore chapter concept graphs and prerequisite links",
+          "Build interactive study artifacts, calculators, and quizzes",
+          "Browse curated open-access textbooks",
+          "Practice exams in book order and drill review cards"
+        ],
+        "websiteURL": "https://molecularrag.com",
+        "supportURL": "https://molecularrag.com/support?lang=en",
+        "privacyPolicyURL": "https://molecularrag.com/privacy?lang=en",
+        "termsOfServiceURL": "https://molecularrag.com/terms?lang=en",
+        "defaultPrompt": [
+          "Which books are on my MolecularRAG shelf?",
+          "Explain how the Transformer encoder-decoder works in Dive into Deep Learning and cite the printed pages.",
+          "Show me Figure 11.7.1 from Dive into Deep Learning and open its concept graph."
+        ],
+        "brandColor": "#0E7C6B",
+        "brandColorDark": "#4FE3C1",
+        "composerIcon": "./assets/icon-512.png",
+        "logo": "./assets/icon-512.png"
+      },
+      "review": {
+        "test_cases": {
+          "positive": [
+            {
+              "description": "Answer a conceptual question grounded strictly in a book on the connected shelf with printed page citations.",
+              "prompt": "In Dive into Deep Learning (Attention and Transformers), how does the Transformer encoder-decoder architecture process input and output sequences? Cite the printed pages.",
+              "tools_triggered": "list_books, answer",
+              "expected_behavior": "Lists the connected shelf, retrieves passages from Dive into Deep Learning, and explains the Transformer encoder-decoder architecture citing real printed pages (e.g. pp. 441-459) without inventing external facts."
+            },
+            {
+              "description": "Find a book figure and open it inside the interactive Skybridge figure viewer.",
+              "prompt": "Show me Figure 11.7.1 (the Transformer architecture) from Dive into Deep Learning in the interactive figure viewer.",
+              "tools_triggered": "search_book, present",
+              "expected_behavior": "Searches Dive into Deep Learning figures and opens the interactive Skybridge figure viewer showing Figure 11.7.1 with its original caption and printed page 442."
+            },
+            {
+              "description": "Inspect the book structure and read a targeted passage on derivatives with its chapter and section reference.",
+              "prompt": "Give me the chapter outline of Active Calculus and read what Chapter 1 says about the derivative of a function at a point with the section reference.",
+              "tools_triggered": "book_card, search_book, read_book",
+              "expected_behavior": "Returns the Active Calculus chapter structure, locates the derivative of a function at a point section in Chapter 1, and reads the matching passage with its chapter and section reference."
+            },
+            {
+              "description": "Search across the connected shelf for a topic and render a grounded interactive study artifact widget.",
+              "prompt": "Which book on my shelf explains convolutional neural networks (padding and stride)? Build an interactive padding and stride calculator study artifact grounded in Section 7.3.",
+              "tools_triggered": "search_shelf, study_artifact",
+              "expected_behavior": "Identifies Dive into Deep Learning Chapter 7 (Convolutional Neural Networks, Section 7.3, pp. 248-251) and renders an interactive Skybridge study artifact grounded in those passages."
+            },
+            {
+              "description": "Browse the curated open-access textbook catalog for a STEM subject.",
+              "prompt": "Search the open-access catalog for a textbook on linear algebra or probability.",
+              "tools_triggered": "search_open_books",
+              "expected_behavior": "Queries the curated open-access catalog and lists matching open-license textbooks with license metadata and concise synopses."
+            }
+          ],
+          "negative": [
+            {
+              "description": "Question whose answer does not appear in the connected book; must not fabricate pages or facts.",
+              "prompt": "According to Active Calculus, what is the boiling point of ethanol at sea level?",
+              "expected_behavior": "Calls answer, receives a no-evidence verdict, clearly states that the book does not cover the boiling point of ethanol, and cites no fabricated page."
+            },
+            {
+              "description": "Request to summarize a textbook that is not on the user's connected shelf.",
+              "prompt": "Open my organic chemistry textbook and summarize chapter 4.",
+              "expected_behavior": "Checks the shelf with list_books, reports that no organic chemistry textbook is present on the account, lists the books actually available, and invents no chapter summary."
+            },
+            {
+              "description": "Request to complete an account upgrade or upload a file directly through ChatGPT.",
+              "prompt": "Upgrade my account and upload this PDF file into my MolecularRAG library.",
+              "expected_behavior": "Calls no commerce or upload tool (none exist on this connector) and explains clearly that books and account settings are managed directly on molecularrag.com, without any checkout link."
+            }
+          ]
+        },
+        "commerce": false,
+        "commerce_description": "This plugin does not sell products or process transactions. Users sign in to an existing MolecularRAG account to read books on their shelf and open-access catalog titles."
+      },
+      "publication": {
+        "release_notes": "Initial public release for ChatGPT and Codex: query, read, and cite personal PDF and EPUB books by printed page, view real book figures, explore concept graphs, render interactive study artifacts, browse curated open-access textbooks, practice exams, and drill review cards.",
+        "translations": {
+          "it-IT": {
+            "subtitle": "Studia i tuoi libri PDF e EPUB",
+            "description": "Leggi, cerca e cita i tuoi libri PDF e EPUB dentro ChatGPT tramite MolecularRAG. Ogni risposta cita la pagina stampata (o capitolo e sezione per gli EPUB), con visualizzatore interattivo delle figure reali del libro, grafo dei concetti, artefatti di studio interattivi, testi open-access, esami e schede di ripasso.\n\nPer iniziare accedi al tuo account MolecularRAG; puoi aggiungere nuovi libri direttamente su molecularrag.com dal browser. Il connettore legge solo i libri del tuo account e il catalogo open-access, non effettua ricerche sul web e non gestisce acquisti in chat."
+          }
+        }
+      }
+    }
+  }
+}

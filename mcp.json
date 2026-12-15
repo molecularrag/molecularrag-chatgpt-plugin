@@ -1,0 +1,27 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/mcp.schema.json",
+  "mcpServers": {
+    "molecularrag": {
+      "type": "streamable-http",
+      "url": "https://molecularrag.com/mcp/chatgpt",
+      "extensions": {
+        "com.openai": {
+          "auth": {
+            "type": "oauth",
+            "authorizationServerBase": "https://molecularrag.com",
+            "authorizationUrl": "https://molecularrag.com/api/auth/oauth/authorize",
+            "tokenUrl": "https://molecularrag.com/api/auth/oauth/token",
+            "resource": "https://molecularrag.com/mcp/chatgpt",
+            "baseScopes": [
+              "read",
+              "study"
+            ],
+            "client": {
+              "mode": "cimd"
+            }
+          }
+        }
+      }
+    }
+  }
+}
