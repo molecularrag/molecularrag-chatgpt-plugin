@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "molecularrag",
-  "version": "1.5.14",
+  "version": "1.5.15",
   "description": "Read, search, and cite your personal PDF and EPUB books with interactive figures, concept graphs, study artifacts, open-access textbooks, exams, and review cards.",
   "author": {
     "name": "MolecularRAG",
@@ -9,7 +9,7 @@
     "url": "https://molecularrag.com"
   },
   "homepage": "https://molecularrag.com",
-  "license": "MIT",
+  "license": "Proprietary",
   "keywords": [
     "books",
     "pdf",
