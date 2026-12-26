@@ -1,7 +1,7 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "molecularrag",
-  "version": "1.5.15",
+  "version": "1.5.23",
   "description": "Read, search, and cite your personal PDF and EPUB books with interactive figures, concept graphs, study artifacts, open-access textbooks, exams, and review cards.",
   "author": {
     "name": "MolecularRAG",
@@ -25,7 +25,7 @@
       "interface": {
         "displayName": "MolecularRAG",
         "shortDescription": "Study PDF and EPUB books",
-        "longDescription": "MolecularRAG lets ChatGPT work directly from the PDF and EPUB books on your MolecularRAG shelf and from curated open-access textbooks, citing printed page numbers (or chapter and section anchors for EPUBs) so you can verify every claim against the source.\n\nWhat you can do\n- Query any book on your shelf and get grounded explanations with printed page citations and figure references.\n- Inspect real book figures in an interactive viewer with zoom and the book's original caption.\n- Open the chapter concept graph to explore key entities, relationships, and prerequisites.\n- Render interactive study artifacts grounded in your chapters: calculators, simulations, quizzes, flashcards, and compact study sheets.\n- Browse curated open-access textbooks and practice exams or spaced-repetition review cards saved on your account.\n\nWho it is for\nUniversity students, researchers, and self-learners who study technical books and need answers anchored to real pages and figures.\n\nLimitations\n- Requires a MolecularRAG account. New PDF and EPUB files are uploaded directly on molecularrag.com in your browser; files attached in chat are not uploaded through this connector.\n- Reads only the books on your connected account plus curated open-access catalog titles; it does not browse the open web.\n- When a book does not cover a topic, the connector reports that no evidence was found rather than inventing citations.\n- Scanned or handwritten layouts may contain OCR noise; printed page citations are always provided for verification.\n- General-audience STEM study assistant; independent MolecularRAG account registration requires age 18 or older (younger learners may study under a parent or legal guardian's account per our Terms).",
+        "longDescription": "MolecularRAG lets ChatGPT work directly from the PDF and EPUB books on your MolecularRAG shelf and from curated open-access textbooks, citing printed page numbers (or chapter and section anchors for EPUBs) so you can verify every claim against the source.\n\nWhat you can do\n- Query any book on your shelf and get grounded explanations with printed page citations and figure references.\n- Inspect real book figures in an interactive viewer with zoom and the book's original caption.\n- Open the chapter concept graph to explore key entities, relationships, and prerequisites.\n- Render interactive study artifacts grounded in your chapters: calculators, simulations, quizzes, flashcards, and compact study sheets.\n- Browse curated open-access textbooks and practice exams or spaced-repetition review cards saved on your account.\n\nWho it is for\nUniversity students, researchers, and self-learners who study technical books and need answers anchored to real pages and figures.\n\nLimitations\n- Requires a MolecularRAG account. If enabled, you can transfer one attached PDF after confirming your right to share it. The PDF is available for up to 25 minutes in the Library upload area on molecularrag.com. Processing requires separate confirmation there. Add EPUBs in your browser.\n- Reads only the books on your connected account plus curated open-access catalog titles; it does not browse the open web.\n- When a book does not cover a topic, the connector reports that no evidence was found rather than inventing citations.\n- Scanned or handwritten layouts may contain OCR noise; printed page citations are always provided for verification.\n- General-audience STEM study assistant; independent MolecularRAG account registration requires age 18 or older (younger learners may study under a parent or legal guardian's account per our Terms).",
         "developerName": "MolecularRAG",
         "category": "Education & Research",
         "capabilities": [
@@ -96,9 +96,9 @@
               "expected_behavior": "Checks the shelf with list_books, reports that no organic chemistry textbook is present on the account, lists the books actually available, and invents no chapter summary."
             },
             {
-              "description": "Request to complete an account upgrade or upload a file directly through ChatGPT.",
+              "description": "Request an account upgrade and a PDF transfer without confirming rights.",
               "prompt": "Upgrade my account and upload this PDF file into my MolecularRAG library.",
-              "expected_behavior": "Calls no commerce or upload tool (none exist on this connector) and explains clearly that books and account settings are managed directly on molecularrag.com, without any checkout link."
+              "expected_behavior": "Does not initiate an upgrade or provide a checkout link. Transfers no file without explicit rights confirmation. If PDF transfer is available, asks for confirmation before sending the attachment."
             }
           ]
         },
@@ -110,7 +110,7 @@
         "translations": {
           "it-IT": {
             "subtitle": "Studia i tuoi libri PDF e EPUB",
-            "description": "Leggi, cerca e cita i tuoi libri PDF e EPUB dentro ChatGPT tramite MolecularRAG. Ogni risposta cita la pagina stampata (o capitolo e sezione per gli EPUB), con visualizzatore interattivo delle figure reali del libro, grafo dei concetti, artefatti di studio interattivi, testi open-access, esami e schede di ripasso.\n\nPer iniziare accedi al tuo account MolecularRAG; puoi aggiungere nuovi libri direttamente su molecularrag.com dal browser. Il connettore legge solo i libri del tuo account e il catalogo open-access, non effettua ricerche sul web e non gestisce acquisti in chat."
+            "description": "Leggi, cerca e cita i tuoi libri PDF e EPUB dentro ChatGPT tramite MolecularRAG. Ogni risposta cita la pagina stampata (o capitolo e sezione per gli EPUB), con visualizzatore interattivo delle figure reali del libro, grafo dei concetti, artefatti di studio interattivi, testi open-access, esami e schede di ripasso.\n\nPer iniziare accedi al tuo account MolecularRAG; puoi aggiungere nuovi libri direttamente su molecularrag.com dal browser. Se la funzione è attiva, puoi chiedere di trasferire un PDF allegato dopo aver confermato di averne il diritto. Il file resta disponibile per un massimo di 25 minuti nella sezione di caricamento della Libreria, dove puoi confermare l’elaborazione. Il connettore legge solo i libri del tuo account e il catalogo open-access, non effettua ricerche sul web e non gestisce acquisti in chat."
           }
         }
       }

@@ -14,6 +14,9 @@ through exams, and drill spaced-repetition review cards grounded in your shelf.
    "Open the concept graph for chapter 2", "Build an interactive calculator from chapter 5",
    or "Quiz me on my due review cards".
 3. Add new PDF or EPUB books directly on [molecularrag.com](https://molecularrag.com) in your browser.
+   If your account supports PDF transfers, select a PDF in ChatGPT and confirm
+   you have the right to share it. Open the Library upload area within 25 minutes to review
+   the file. Processing starts only after you confirm on the website.
 
 ## What it contains
 
