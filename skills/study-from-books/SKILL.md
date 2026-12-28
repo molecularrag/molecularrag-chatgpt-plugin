@@ -4,7 +4,7 @@ description: "Use when asked to read a book, textbook, paper, libro, capitolo, P
 license: Proprietary
 metadata:
   author: MolecularRAG
-  version: "1.5.23"
+  version: "1.5.26"
   tags:
     - books
     - pdf
@@ -28,7 +28,7 @@ Batch (`questions`, `queries`, `labels`, `chunk_ids`, `figure_ids`) into one cal
 ## Instructions
 
 ## 1. Locate a book
-- `list_books(query=<title/author>)` returns the `book` slug (which is not its title). No `query`: shelf; trim with `compact=true`, `limit`, and `offset`.
+- A book's exact title works as `book`. `list_books(query=<title/author>)` returns the slug. No `query`: shelf; use `compact=true`, `limit`, and `offset` on large/repeat shelves (omit `compact` for new/empty shelves, authors, sizes, or other details).
 - Refused with a corrected slug: call again with that name. Multi-volume: pick the volume matching the requested chapter or figure. Ask only when several books fit.
 - `search_shelf(query)` finds books on a topic; cross-language: add `translations={"en": "..."}`.
 - Map/stale path: `book_card(book, view="index")`; sections: `book_card(book, row="12", view="index", limit=5)`. Filter `query`, pass `next_offset` as `offset`. Only `book_card`/`read_book` accept `@path`; else copy exact `row`. Small PDF only: `read_book(book, full=true)` (coverage unverified).
@@ -50,6 +50,7 @@ Batch (`questions`, `queries`, `labels`, `chunk_ids`, `figure_ids`) into one cal
 - `book_figure(book, figure_id=...)` (`label=`, or `figure_ids=[...]` for several in one call): YOU inspect labels; person sees nothing.
 - SHOW: never guess a `figure_id`; copy from `answer`, `search_book(book, query=<label>, how="words", kind="figure")`, `read_book`, `artifact_kit`, then ONE `present(book, figure_ids=[...], heading=..., notes=[{figure_id, title, why}])` in their language. `page=...` = PDF page (check `pageless` before page views: EPUB uses `figure_id`/`row`/`chunk_id`/`file_sections`). When `answer` cites a figure, `present` that figure beside printed page, its parts in `steps`, then explain in the same reply.
 - `unconfirmed`/`never-connected`: no viewer is proven on their screen; describe in text, share link; never describe its layout.
+- For a printed title or text itself, use `label=<exact words>` (match case) with `printed_only=true` on `present` or one `move_viewer` on the open figure. A plain label can select the drawing. Keep guides separate.
 - Same-kind updates: `move_viewer(book, figure_id=...)`, `viewer=<id>`, `figure_ids=[...]`, `label=<printed>` (1x; `zoom` if asked), `page`/`file_page`/`page_of` (PDF + `label`), `show="all"`, `read_only=true`, `close=true`. Figure↔Page switch: call `present(book, page=..., label=...)` or `present(book, figure_ids=[...], label=...)`.
 - `move_viewer(book, viewer=<id>, read_only=true)` checks `view`. Unreported, `behind` or stale? Screen unknown. Check `reported`, `age_s`, `visible`, `moved_last` and last reported `person_page` (print) vs `person_file_page` (PDF).
 - `visibility_reason` is current, `last_visibility_reason` describes a return, `previous_visibility_reason` an earlier one, possibly another tab. `scrolled_away` confirms exit from view. `likely_scroll` and `likely_background` are estimates. Never infer a cause from `unknown` or chat scrolling from a fixed pane.
@@ -85,6 +86,7 @@ Batch (`questions`, `queries`, `labels`, `chunk_ids`, `figure_ids`) into one cal
 - HTML decks: `@media (max-width: 900px)` grids, `min-height: 0; overflow-y: auto` slides, book `style` on `:root`, no heavy figure borders.
 - KG: `explore_kg(book, layer=...)` (`auto`|`concept_map`|`structure`|`references`|`entities`; `focus`, `path_from`/`path_to`, `overlays`, `max_nodes`).
 - `study_artifact`: reuse valid signed link verbatim without a tool (same chat, account, scope, book/item; never invent). Books only. Missing/expired: `study_artifact_status` with book and saved key. Omit key if unknown or latest unclear. `action="render"` draws directly from `spec={title, layout, state, blocks}` (`studio`|`document`|`slides`|`split`). Put variables in `params` under `state`. Blocks include `narrative`, `controls`, `metrics`, `data_view`, `formula`+`display`, `visual`, `sequence`, `recall`, `book_page`, `book_figure`. On diagram nodes/edges, set `provenance` to `"book"` only with a verified `page_ref` (else `"ai_derived"`/`"ai_hypothesis"`).
+- Use render for simple calculators. Include a book_figure block only with an exact figure_id from the book.
 - `action="generate"`: `kind="compose"`, `layout="studio"` (calculators/simulators; `book` optional; drivable); `kind="live_figure"` (`row` req). Templates not drivable.
 - `drive_artifact(artifact_id=..., commands=[{cmd, ...}])` drives open `compose` (`connected: true`); no `commands` inspects.
 
@@ -95,6 +97,7 @@ Batch (`questions`, `queries`, `labels`, `chunk_ids`, `figure_ids`) into one cal
 ## 9. How to lay out an answer
 - Written chat: Markdown, headings in map order, bold key terms, short bullets with pages, LaTeX formulas, tables only for comparisons.
 - Voice chat: no Markdown or symbols, short spoken sentences, one section per turn, ending with a question; send tables, lists, or formulas to chat text and mention them.
+- With a viewer or study card open, keep explanations brief (3-5 lines, point to what is shown) unless asked for detail.
 - Always cite the printed page and printed figure numbers.
 
 ## 10. Citing and safety
@@ -105,7 +108,7 @@ Batch (`questions`, `queries`, `labels`, `chunk_ids`, `figure_ids`) into one cal
 - Lookup: `list_books(query="deep learning")`; `answer(book="<slug>", question="Come funziona il padding?", translation="How does padding work?")`; `read_book(book="<slug>", pages="250-251")`.
 - Viewer: `present(book="<slug>", figure_ids=["<figure_id>"], heading="Max-pooling")`; `move_viewer(book="<slug>", viewer="<id>", label="Output", zoom="in")`.
 - Kits: `artifact_kit(book="<slug>", row="<row>", parts=["formulas", "figures"])`; `artifact_kit(book="<book_slug>", scope="book", parts=["map", "glossary"])`.
-- Widgets: `study_artifact(book="<slug>", row="<row>", kind="compose", layout="studio", focus="calculator")`; `study_artifact(book="<slug>", row="<row>", kind="live_figure")`; `study_artifact(action="render", spec={"layout": "document", "title": "Notes", "blocks": [{"type": "narrative", "body": "..."}]})`; `drive_artifact(artifact_id="<id>", commands=[{"cmd": "highlight", "target": "b0"}])`.
+- For a simple calculator use `study_artifact(action="render", kind="compose", spec={"title":"Double","layout":"studio","state":{"params":[{"key":"x","label":"Input","min":0,"max":10,"step":1,"initial":2}],"derived":[{"key":"y","expr":"2*x"}]},"blocks":[{"type":"controls","params":["x"]},{"type":"metrics","items":[{"key":"y","label":"Double"}]}]})`. `study_artifact(book="<slug>", row="<row>", kind="live_figure")`; `study_artifact(action="render", spec={"layout": "document", "title": "Notes", "blocks": [{"type": "narrative", "body": "..."}]})`; `drive_artifact(artifact_id="<id>", commands=[{"cmd": "highlight", "target": "b0"}])`.
 - KG: `explore_kg(book="<slug>", layer="concept_map")`.
 - Open catalog: `search_open_books(query="calcolo", translation="calculus")`; if ready read `book`, else add the title in the browser.
 
@@ -118,7 +121,7 @@ Batch (`questions`, `queries`, `labels`, `chunk_ids`, `figure_ids`) into one cal
 
 | Symptom | Cause | Action |
 | --- | --- | --- |
-| Wrong `book` | Title | Retry refusal's `book` slug or `list_books`. |
+| Wrong `book` | Near title | Retry refusal's `book` slug or `list_books`. |
 | `answer` `weak` | Language | Check passages; retry `translation=`. |
 | `read_book(..., whole=true)` too large | Budget | Use `answer(book, question, row=<row>)`/child. |
 | `present` `unconfirmed`/`never-connected` | Unproven | Describe in text, share link. |

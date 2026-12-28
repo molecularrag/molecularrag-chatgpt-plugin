@@ -9,7 +9,8 @@ through exams, and drill spaced-repetition review cards grounded in your shelf.
 
 1. Connect MolecularRAG and sign in to your MolecularRAG account. The connector reads only the
    books on that account (plus curated open-access titles from the catalog).
-2. Query your books: "Which books are on my shelf?", "What does chapter 3 say about
+2. Start with a book every account can read: "Using the book Cell Membranes, why does a red blood cell burst in pure water? Show me the figure."
+   Then turn to your own: "Which books are on my shelf?", "What does chapter 3 say about
    membrane transport? Cite the pages", "Show me figure 15-21 and highlight its parts",
    "Open the concept graph for chapter 2", "Build an interactive calculator from chapter 5",
    or "Quiz me on my due review cards".
@@ -22,7 +23,7 @@ through exams, and drill spaced-repetition review cards grounded in your shelf.
 
 - `mcp.json`: remote Streamable HTTP MCP connection to `https://molecularrag.com/mcp/chatgpt` with OAuth 2.1 (CIMD).
 - `skills/study-from-books/SKILL.md`: workflow guide teaching how to query books, display
-  figures, open interactive apps, and cite printed pages accurately.
+  figures, open interactive apps, and cite the printed page, or the section of an EPUB.
 
 It runs no local scripts or hooks and stores no credentials inside the package.
 
