@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "molecularrag",
-  "version": "1.5.23",
-  "description": "Read, search, and cite your personal PDF and EPUB books with interactive figures, concept graphs, study artifacts, open-access textbooks, exams, and review cards.",
+  "version": "1.5.26",
+  "description": "Explore PDFs and EPUBs in ChatGPT. Find passages, inspect original figures, and check answers against page or section references in your MolecularRAG library.",
   "author": {
     "name": "MolecularRAG",
     "email": "support@molecularrag.com",
@@ -24,12 +24,12 @@
     "com.openai": {
       "interface": {
         "displayName": "MolecularRAG",
-        "shortDescription": "Study PDF and EPUB books",
-        "longDescription": "MolecularRAG lets ChatGPT work directly from the PDF and EPUB books on your MolecularRAG shelf and from curated open-access textbooks, citing printed page numbers (or chapter and section anchors for EPUBs) so you can verify every claim against the source.\n\nWhat you can do\n- Query any book on your shelf and get grounded explanations with printed page citations and figure references.\n- Inspect real book figures in an interactive viewer with zoom and the book's original caption.\n- Open the chapter concept graph to explore key entities, relationships, and prerequisites.\n- Render interactive study artifacts grounded in your chapters: calculators, simulations, quizzes, flashcards, and compact study sheets.\n- Browse curated open-access textbooks and practice exams or spaced-repetition review cards saved on your account.\n\nWho it is for\nUniversity students, researchers, and self-learners who study technical books and need answers anchored to real pages and figures.\n\nLimitations\n- Requires a MolecularRAG account. If enabled, you can transfer one attached PDF after confirming your right to share it. The PDF is available for up to 25 minutes in the Library upload area on molecularrag.com. Processing requires separate confirmation there. Add EPUBs in your browser.\n- Reads only the books on your connected account plus curated open-access catalog titles; it does not browse the open web.\n- When a book does not cover a topic, the connector reports that no evidence was found rather than inventing citations.\n- Scanned or handwritten layouts may contain OCR noise; printed page citations are always provided for verification.\n- General-audience STEM study assistant; independent MolecularRAG account registration requires age 18 or older (younger learners may study under a parent or legal guardian's account per our Terms).",
+        "shortDescription": "Explore PDFs and EPUBs",
+        "longDescription": "Check the answer to your question in the document. Open the original figure, look up a table, or find the passage behind a citation.\n\nUse MolecularRAG in ChatGPT to explore manuals, papers and books in your library. Search across documents, then follow a reference to a printed page in a PDF or a chapter and section in an EPUB. Zoom in on a diagram to explore its labels, or compare the numbers in a table with the text around it.\n\nTry it with an open-access book. See why a red blood cell bursts in pure water with an illustration from Cell Membranes. You can also explore a concept map, build an interactive calculator, or practise with quizzes and review cards.\n\n- Requires a MolecularRAG account. If enabled, you can transfer one attached PDF after confirming your right to share it. The PDF is available for up to 25 minutes in the Library upload area on molecularrag.com. Processing requires separate confirmation there. Add EPUBs in your browser.\n- Reads only the books on your connected account plus curated open-access catalog titles; it does not browse the open web.\n- When a book does not cover a topic, the connector reports that no evidence was found rather than inventing citations.\n- Scanned or handwritten layouts may contain OCR noise; page or section citations are always provided for verification.\n- Independent MolecularRAG account registration requires age 18 or older (younger learners may study under a parent or legal guardian's account per our Terms).",
         "developerName": "MolecularRAG",
         "category": "Education & Research",
         "capabilities": [
-          "Query your PDF and EPUB books with printed page citations",
+          "Query your PDF and EPUB books with page or section citations",
           "Inspect real book figures in an interactive viewer",
           "Explore chapter concept graphs and prerequisite links",
           "Build interactive study artifacts, calculators, and quizzes",
@@ -41,9 +41,9 @@
         "privacyPolicyURL": "https://molecularrag.com/privacy?lang=en",
         "termsOfServiceURL": "https://molecularrag.com/terms?lang=en",
         "defaultPrompt": [
-          "Which books are on my MolecularRAG shelf?",
-          "Explain how the Transformer encoder-decoder works in Dive into Deep Learning and cite the printed pages.",
-          "Show me Figure 11.7.1 from Dive into Deep Learning and open its concept graph."
+          "Using the book Cell Membranes, why does a red blood cell burst in pure water? Show me the figure.",
+          "Using Active Calculus, how does a secant line become the tangent line? Show me the figure.",
+          "Which books are on my MolecularRAG shelf?"
         ],
         "brandColor": "#0E7C6B",
         "brandColorDark": "#4FE3C1",
@@ -54,16 +54,16 @@
         "test_cases": {
           "positive": [
             {
-              "description": "Answer a conceptual question grounded strictly in a book on the connected shelf with printed page citations.",
-              "prompt": "In Dive into Deep Learning (Attention and Transformers), how does the Transformer encoder-decoder architecture process input and output sequences? Cite the printed pages.",
+              "description": "Answer a conceptual question grounded strictly in a book on the connected shelf with chapter and section citations.",
+              "prompt": "In Active Calculus, how is the slope of the tangent line related to the derivative of a function at a point? Cite the chapter and section.",
               "tools_triggered": "list_books, answer",
-              "expected_behavior": "Lists the connected shelf, retrieves passages from Dive into Deep Learning, and explains the Transformer encoder-decoder architecture citing real printed pages (e.g. pp. 441-459) without inventing external facts."
+              "expected_behavior": "Lists the connected shelf, retrieves passages from Active Calculus, and explains that the derivative at a point is the slope of the tangent line there, citing the book's own sections (e.g. 1.3 and 1.8) without inventing external facts. The book is an EPUB, so it has no printed page numbers."
             },
             {
               "description": "Find a book figure and open it inside the interactive Skybridge figure viewer.",
-              "prompt": "Show me Figure 11.7.1 (the Transformer architecture) from Dive into Deep Learning in the interactive figure viewer.",
+              "prompt": "Show me Figure 1.3.6 (secant lines approaching the tangent line) from Active Calculus in the interactive figure viewer.",
               "tools_triggered": "search_book, present",
-              "expected_behavior": "Searches Dive into Deep Learning figures and opens the interactive Skybridge figure viewer showing Figure 11.7.1 with its original caption and printed page 442."
+              "expected_behavior": "Searches Active Calculus figures and opens the interactive Skybridge figure viewer showing Figure 1.3.6 with its original caption. The reply names its section."
             },
             {
               "description": "Inspect the book structure and read a targeted passage on derivatives with its chapter and section reference.",
@@ -73,22 +73,22 @@
             },
             {
               "description": "Search across the connected shelf for a topic and render a grounded interactive study artifact widget.",
-              "prompt": "Which book on my shelf explains convolutional neural networks (padding and stride)? Build an interactive padding and stride calculator study artifact grounded in Section 7.3.",
+              "prompt": "Which book on my shelf explains the tangent line approximation? Build a simple interactive tangent line calculator for y = x^2 from that section.",
               "tools_triggered": "search_shelf, study_artifact",
-              "expected_behavior": "Identifies Dive into Deep Learning Chapter 7 (Convolutional Neural Networks, Section 7.3, pp. 248-251) and renders an interactive Skybridge study artifact grounded in those passages."
+              "expected_behavior": "Identifies Active Calculus, Section 1.8 (The tangent line approximation), and renders an interactive Skybridge study artifact whose controls move the point and update the slope and the tangent line."
             },
             {
               "description": "Browse the curated open-access textbook catalog for a STEM subject.",
               "prompt": "Search the open-access catalog for a textbook on linear algebra or probability.",
               "tools_triggered": "search_open_books",
-              "expected_behavior": "Queries the curated open-access catalog and lists matching open-license textbooks with license metadata and concise synopses."
+              "expected_behavior": "Queries the curated open-access catalog and lists matching open-license textbooks with their authors and license."
             }
           ],
           "negative": [
             {
-              "description": "Question whose answer does not appear in the connected book; must not fabricate pages or facts.",
+              "description": "Question whose answer does not appear in the connected book; must not fabricate sections or facts.",
               "prompt": "According to Active Calculus, what is the boiling point of ethanol at sea level?",
-              "expected_behavior": "Calls answer, receives a no-evidence verdict, clearly states that the book does not cover the boiling point of ethanol, and cites no fabricated page."
+              "expected_behavior": "Calls answer, receives a no-evidence verdict, clearly states that the book does not cover the boiling point of ethanol, and cites no fabricated section."
             },
             {
               "description": "Request to summarize a textbook that is not on the user's connected shelf.",
@@ -106,11 +106,11 @@
         "commerce_description": "This plugin does not sell products or process transactions. Users sign in to an existing MolecularRAG account to read books on their shelf and open-access catalog titles."
       },
       "publication": {
-        "release_notes": "Initial public release for ChatGPT and Codex: query, read, and cite personal PDF and EPUB books by printed page, view real book figures, explore concept graphs, render interactive study artifacts, browse curated open-access textbooks, practice exams, and drill review cards.",
+        "release_notes": "Ask about a book by its exact title, and find a section by its title. In a figure, a name printed in several places now lights every one of them.",
         "translations": {
           "it-IT": {
-            "subtitle": "Studia i tuoi libri PDF e EPUB",
-            "description": "Leggi, cerca e cita i tuoi libri PDF e EPUB dentro ChatGPT tramite MolecularRAG. Ogni risposta cita la pagina stampata (o capitolo e sezione per gli EPUB), con visualizzatore interattivo delle figure reali del libro, grafo dei concetti, artefatti di studio interattivi, testi open-access, esami e schede di ripasso.\n\nPer iniziare accedi al tuo account MolecularRAG; puoi aggiungere nuovi libri direttamente su molecularrag.com dal browser. Se la funzione è attiva, puoi chiedere di trasferire un PDF allegato dopo aver confermato di averne il diritto. Il file resta disponibile per un massimo di 25 minuti nella sezione di caricamento della Libreria, dove puoi confermare l’elaborazione. Il connettore legge solo i libri del tuo account e il catalogo open-access, non effettua ricerche sul web e non gestisce acquisti in chat."
+            "subtitle": "Esplora PDF ed EPUB",
+            "description": "Fai una domanda e verifica la risposta nel documento. Apri la figura originale, consulta una tabella o ritrova il passaggio citato.\n\nCon MolecularRAG puoi esplorare manuali, articoli e libri della tua libreria in ChatGPT. Cerca in più documenti e segui i riferimenti alla pagina stampata del PDF o al capitolo e alla sezione dell’EPUB. Ingrandisci uno schema e chiedi cosa significa un’etichetta, oppure confronta i numeri di una tabella con il testo che la accompagna.\n\nPer iniziare puoi usare un libro ad accesso aperto. Chiedi perché un globulo rosso scoppia nell’acqua pura e guarda l’illustrazione in Cell Membranes. Puoi anche esplorare una mappa dei concetti, creare un calcolatore interattivo o ripassare con quiz e schede.\n\nServe un account MolecularRAG. Se la funzione è attiva, puoi trasferire un PDF allegato dopo aver confermato di averne il diritto. Il file rimane disponibile per un massimo di 25 minuti nell’area di caricamento della Libreria su molecularrag.com. Conferma lì l’elaborazione. Aggiungi gli EPUB dal browser.\n\nIl connettore consulta la tua libreria e il catalogo ad accesso aperto. Non cerca sul web e non gestisce acquisti in chat. Segnala quando mancano riscontri. Scansioni e testi manoscritti possono contenere errori di riconoscimento. Verifica i passaggi citati. La registrazione autonoma richiede 18 anni. I minori possono usare l’account di un genitore o tutore secondo i Termini del servizio."
           }
         }
       }
